@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마진태그 Lite | 무료 할인 마진 계산기 · 1+1 손익과 ROAS</title>
+<meta name="description" content="주문당 원가·배송비·수수료·광고비를 반영해 마진율과 최대 할인율을 계산하고, 같은 이익을 내려면 몇 건이 필요한지 비교하세요.">
+<meta name="theme-color" content="#4d42ea">
+<link rel="canonical" href="https://beautyriver.github.io/margintag-lite/"><meta property="og:title" content="마진태그 Lite | 무료 할인 마진 계산기 · 1+1 손익과 ROAS"><meta property="og:description" content="주문당 원가·배송비·수수료·광고비를 반영해 마진율과 최대 할인율을 계산하고, 같은 이익을 내려면 몇 건이 필요한지 비교하세요."><meta property="og:url" content="https://beautyriver.github.io/margintag-lite/"><meta property="og:type" content="website"><meta property="og:image" content="https://beautyriver.github.io/margintag-lite/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="icon.svg">
+<style>:root{--ink:#191932;--sub:#62647b;--blue:#4d42ea;--dark:#382ebe;--tint:#efedff;--lime:#d2f87b;--border:#e2e4ee;--field:#f9fafe;--canvas:#f6f7fb;--bad:#bf334a;--good:#14745c;--white:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:1rem/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;background:var(--canvas);color:var(--ink);letter-spacing:-.035em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1{font-size:2rem;letter-spacing:-.065em;line-height:1.32}h2{font-size:1.18rem;letter-spacing:-.045em;display:flex;align-items:center;gap:8px;line-height:1.45}h3{font-size:1.06rem}
+button,a,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{padding:0;border:0;background:none;cursor:pointer}
+button:disabled{cursor:default;opacity:.56}
+button:not(:disabled):active{transform:translateY(1px)}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #9375ff;outline-offset:3px}
+.i{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.wrap{width:min(1100px,calc(100% - 88px));margin:auto}
+.mast{background:white;border-bottom:1px solid var(--border)}
+.head,.head nav,.tools,.logo,.title,.actions,.line,.primary,.tools button,.presets,.ticketLabel,.mainResult,.ticketNumbers,.quick,.saveRow,footer{display:flex;align-items:center}
+.head{gap:60px;height:76px}
+.logo{font-size:1.4rem;font-weight:900;gap:8px;letter-spacing:-.08em}
+.head nav{height:100%;gap:32px}
+.head nav button{height:100%;color:var(--sub);position:relative;font-weight:650}
+.head nav button[aria-current],.head nav button:hover,.tools button:hover,footer button:hover,.text,.logo .badge,.guard h2 span{color:var(--blue)}
+.head nav button[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;background:var(--blue);height:3px;border-radius:4px}
+.badge,#sampleFlag,.ticketLabel span,#count{font-size:.75rem;letter-spacing:0;background:var(--tint);color:var(--blue);border-radius:5px;font-weight:750;padding:3px 6px;vertical-align:2px}
+.head .tools{margin-left:auto;gap:20px}
+.tools{gap:18px;color:var(--sub)}
+.tools button,.primary,.line,.text{font-weight:650;font-size:.9rem;gap:6px;min-height:40px;justify-content:center}
+.text{margin-left:auto}
+.line,.primary{padding:0 16px;min-height:42px;border-radius:10px}
+.line{background:white;border:1px solid #daddE9;color:var(--ink)}
+.primary{background:var(--blue);color:white}
+.primary:hover:not(:disabled){background:var(--dark)}
+.line:hover{border-color:#928bf1}
+.title{justify-content:space-between;margin:36px 0 24px;gap:16px}
+.title p{color:var(--sub);margin-top:6px}
+.work{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:24px;align-items:start}
+.paper{padding:28px;background:white;border:1px solid var(--border);border-radius:20px}
+.paper h2>.i{color:var(--blue);width:23px;height:23px}
+#count{padding:1px 7px}
+#sampleFlag{margin-left:auto;color:var(--sub);background:var(--canvas);font-weight:600;font-size:.8125rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin-top:20px}
+.inputs label,#name{display:block}
+.inputs label,#saveForm label{font-weight:650;font-size:.92rem;color:#404359}
+.cell{background:var(--field);border:1px solid #dce0ec;display:flex;align-items:center;border-radius:10px;margin-top:7px;height:48px;padding:0 14px;gap:7px;font-size:.92rem;color:var(--sub);font-weight:500}
+.cell:focus-within,#name:focus{background:#fff;border-color:var(--blue);outline:3px solid #4d42ea19}
+.cell input{padding:0;width:100%;min-width:0;text-align:right;color:var(--ink);outline:none;background:none;font-size:1.08rem;font-weight:700;letter-spacing:-.025em;border:0;height:100%}
+.cell:has([aria-invalid=true]){border-color:var(--bad)}
+#discount{color:var(--blue)}
+.promo{border-bottom:1px solid var(--border);padding-bottom:22px}
+#slider{width:100%;margin:14px 0 8px;height:24px;appearance:none;background:none;accent-color:var(--blue);cursor:pointer}
+#slider::-webkit-slider-runnable-track{height:6px;border-radius:10px;background:linear-gradient(to right,var(--blue) var(--cut),#e6e7f3 var(--cut))}
+#slider::-webkit-slider-thumb{appearance:none;border:3px solid var(--blue);background:white;border-radius:50%;height:18px;width:18px;margin-top:-6px}
+.presets{gap:8px}
+.presets button{flex:1;min-height:36px;font-size:.875rem;border-radius:8px;font-weight:650;background:#f3f4f9;color:#54566f}
+.presets button:hover,.presets button[aria-pressed=true]{color:var(--blue);background:var(--tint)}
+.presets button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #9e96f7}
+#goalField label{display:grid;grid-template-columns:1fr calc(50% - 8px);align-items:center;margin-top:18px}
+#goalField .cell{margin-top:0}
+.actions{margin-top:24px;gap:12px}
+.actions button{flex:1;font-size:1rem;min-height:48px}
+#problem{font-size:.9rem;color:var(--bad);margin-top:12px}
+#output{display:grid;gap:20px;scroll-margin-top:12px}
+.ticket{color:white;background:linear-gradient(115deg,#4439db,#5848ef);padding:26px 32px 24px;border-radius:20px;--signal:var(--lime);overflow:hidden}
+.ticket.loss{--signal:#ffd4c5}.ticket.under{--signal:#ffe289}
+.ticketLabel{gap:10px;font-weight:600;color:#f4f3ff}
+.ticketLabel span{background:var(--signal);color:var(--ink);border-radius:20px;padding:3px 10px;font-size:.8125rem}
+.mainResult{justify-content:space-between;gap:16px}
+#amount{font-size:clamp(2.4rem,4.25vw,3.5rem);font-weight:800;letter-spacing:-.065em;line-height:1.35;margin-top:4px}
+#amount small{font-size:.52em;margin-left:5px}
+#amount.long{font-size:1.9rem}
+.stamp{position:relative;flex:0 0 108px;height:108px}
+.stamp>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.stamp small{font-size:.81rem;color:#eeedff}.stamp strong{font-size:1.28rem;letter-spacing:-.04em;max-width:90px;line-height:1.3;text-align:center}
+.stamp strong.long{font-size:.85rem}
+#arc{stroke:var(--signal);stroke-linecap:round}
+.perforation{border-top:2px dashed #ffffff42;margin:22px 0 20px;position:relative}
+.perforation:before,.perforation:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--canvas)}
+.perforation:before{left:-42px}.perforation:after{right:-42px}
+.ticketNumbers{align-items:flex-start}
+.ticketNumbers div{flex:1;color:#eeedff;font-size:.875rem}
+.ticketNumbers div+div{border-left:1px solid #ffffff40;padding-left:5%}
+.ticketNumbers strong{display:block;color:white;font-size:1.18rem;margin-top:4px;line-height:1.35;letter-spacing:-.045em}
+.guard,.detail{padding:24px 28px}
+.guard h2{gap:5px}.guard h2 .i{margin-right:3px}
+#limits{margin:14px 0}
+.metric{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.95rem;color:#50526c;min-height:42px}
+.metric strong{color:var(--ink);font-size:1.06rem}
+.metric button{font-weight:700;font-size:.85rem;background:var(--tint);padding:4px 9px;border-radius:6px;color:var(--blue);margin-left:8px}
+.hint{width:100%;background:#f2f1ff;color:#3a34a1;text-align:left;font-size:.925rem;font-weight:550;padding:14px 16px;border-radius:12px}
+.hint b{color:var(--blue)}
+.hint:hover,.metric button:hover{background:#e5e2ff}
+#costBar{display:flex;border-radius:6px;height:12px;overflow:hidden;margin:14px 0}
+#costList{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+#costList div{display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--sub)}
+#costList i{border-radius:3px;width:10px;height:10px}
+#costList b{margin-left:auto;color:var(--ink)}
+footer{justify-content:space-between;gap:16px;font-size:.875rem;color:var(--sub);margin:36px 0;padding:20px 0;border-top:1px solid var(--border)}
+dialog{border:0;border-radius:20px;width:min(510px,94%);max-height:84dvh;padding:0;color:var(--ink)}
+dialog::backdrop{background:#19193266}
+dialog section{padding:28px}
+dialog h2{justify-content:space-between;margin-bottom:16px}
+dialog h2 button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--canvas)}
+dialog h3{margin-top:16px}
+dialog p,dialog ul,.note,.compare p{color:var(--sub);margin-top:10px;line-height:1.75;font-size:.925rem}
+dialog ul{padding-left:20px}
+#name,#fallback textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);margin:10px 0}
+#fallback textarea{height:160px}#saveForm .primary{width:100%;margin-top:20px}
+.saveRow{gap:12px;border-top:1px solid var(--border);padding:12px 0}
+.saveRow button:first-child{flex:1;text-align:left}.saveRow small{display:block;color:var(--sub);margin-top:4px}
+.saveRow button+button{font-size:.875rem;color:var(--bad)}
+#toast{position:fixed;z-index:5;bottom:28px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;background:var(--ink);color:white;border-radius:12px;padding:12px 20px;font-size:.925rem}
+.scroll{max-width:100%;overflow:auto}
+.compare table,.demo table{border-collapse:collapse;width:100%;text-align:right;font-size:.94rem;white-space:nowrap}
+.compare :is(th,td),.demo :is(th,td){padding:14px 10px;border-bottom:1px solid var(--border)}
+.compare th,.demo th{background:var(--canvas);color:var(--sub);font-size:.875rem}
+.compare tr>:first-child,.demo tr>:first-child{text-align:left}
+#bars{margin:24px 0 32px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:116px 1fr 108px;align-items:center;gap:10px;font-size:.95rem}
+.bar b{text-align:right}.bar i{display:block;background:var(--blue);height:14px;border-radius:4px}
+.bar div{border-radius:4px;background:var(--canvas)}
+.bar.neg i{background:var(--bad)}.neg{color:var(--bad)}.positive{color:var(--good)}
+.demo .offer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:28px;padding:24px;background:var(--tint);border-radius:14px}
+.demo .offer .primary{min-height:48px;font-size:1rem}
+.demo .note{max-width:720px}
+.demo .scroll{margin:20px 0}
+.learn{margin-top:32px}
+.learn>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.learn a{display:block;text-decoration:none;background:white;border:1px solid var(--border);padding:20px;border-radius:16px;font-weight:700}
+.learn a:hover{border-color:var(--blue);color:var(--blue)}
+.learn a span{display:block;font-size:.875rem;color:var(--sub);font-weight:500;margin-top:6px}
+.article{max-width:780px;margin:40px auto}
+.article p{line-height:1.9;margin:16px 0}
+.article h2{margin-top:28px}
+.article .primary{margin-top:24px;text-decoration:none}
+@media(max-width:1000px){
+.wrap{width:calc(100% - 48px)}.head{gap:32px}.head nav{gap:20px}.work{gap:16px}.inputs,.guard,.detail{padding:20px}
+.ticket{padding:24px 20px}.perforation:before{left:-30px}.perforation:after{right:-30px}
+.ticketNumbers strong{font-size:1.04rem}.ticketNumbers div+div{padding-left:3%}
+#costList{grid-template-columns:1fr}.title{margin:28px 0 20px}.stamp{flex-basis:94px;height:94px}
+}
+@media(max-width:800px){
+.wrap{width:min(580px,calc(100% - 32px))}.head{height:auto;flex-wrap:wrap;gap:0;padding-top:14px}
+.head nav{width:100%;order:3;height:50px;margin-top:8px;justify-content:space-around;gap:4px}
+.head nav button{font-size:.93rem}.logo{font-size:1.25rem}.logo svg{width:30px;height:30px}
+.head .tools{gap:12px}.head .tools button{font-size:.85rem}.head .tools .i{width:16px}
+.work{grid-template-columns:minmax(0,1fr)}.title{align-items:flex-start;flex-wrap:wrap;gap:8px;margin:24px 0 12px}
+.title .tools{width:100%;justify-content:flex-end}.title h1{font-size:1.6rem}.title p{font-size:.95rem}
+.tools .line{min-height:34px;padding:0 10px}.paper{border-radius:16px}.pair{gap:14px 12px;margin-top:16px}
+.cell{padding:0 10px;height:46px;gap:4px}.cell input{font-size:1rem}#goalField label{grid-template-columns:1fr calc(50% - 6px)}
+#output{gap:16px}.ticket{border-radius:16px}.ticketNumbers div{font-size:.8125rem}.ticketNumbers strong{font-size:1rem}
+.quick{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--border);gap:10px;font-size:.875rem}
+.quick strong{font-size:1.1rem;color:var(--blue)}.quick button{background:var(--blue);color:white;padding:9px 14px;border-radius:8px;font-weight:650;margin-left:auto;flex-shrink:0}
+#toast{bottom:90px}.learn>div{grid-template-columns:1fr}.learn a{padding:16px}
+.compare,.demo{padding:16px}.bar{grid-template-columns:82px 1fr 88px;font-size:.875rem}.guard h2{font-size:1.1rem}.article{margin-top:24px}
+}
+@media(max-width:400px){
+.wrap{width:calc(100% - 24px)}.inputs,.guard,.detail{padding:16px}.head .tools{gap:10px}
+.head .tools .i{display:none}.ticket{padding:20px 16px}.ticketLabel{font-size:.9rem;gap:6px}.ticketLabel span{font-size:.75rem;padding:3px 6px}
+.perforation:before{left:-26px}.perforation:after{right:-26px}.ticketNumbers div,.ticketNumbers div+div{border:0;padding:0}
+.ticketNumbers strong{font-size:.9rem}.ticketNumbers div{font-size:.78rem}.stamp{flex-basis:82px;height:82px}.stamp strong{font-size:1.03rem}
+#amount{font-size:2rem}.mainResult{gap:8px}.cell{padding:0 7px}.metric{font-size:.875rem}.metric strong{font-size:.94rem}
+}
+ nav a{color:var(--sub);text-decoration:none;font-weight:650;font-size:.92rem}nav a:hover{color:var(--blue)}.tools .i{flex-shrink:0}@media(max-width:400px){.logo .badge{display:none}}</style>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="tag" viewBox="0 0 40 40"><path fill="#4d42ea" d="M3 7a4 4 0 0 1 4-4h14q2 0 3.5 1.5L37 17a5 5 0 0 1 0 7L24 37a5 5 0 0 1-7 0L4.5 24.5A5 5 0 0 1 3 21Z"/><circle cx="9.3" cy="9.3" r="2.3" fill="white"/><path stroke="white" stroke-width="3.3" d="M17 28 25 14"/><circle cx="16.2" cy="17" r="2.2" fill="white"/><circle cx="26" cy="25" r="2.2" fill="white"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M9 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m4 5a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-5-7 5Z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="targetIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="carton" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5Z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2ZM8 8h8m-8 5h5"/></symbol>
+</defs></svg>
+<header class="mast"><div class="wrap head">
+<button class="logo" data-page="calc"><svg width="34" height="34"><use href="#tag"/></svg>마진태그<b class="badge">Lite</b></button>
+<nav aria-label="도구"><button data-page="calc">마진 계산기</button><button data-page="compare">행사 비교</button><a href="https://github.com/BeautyRiver/margintag-lite#versions">일괄 검사 안내</a></nav>
+<div class="tools"><button data-dialog="how"><svg class="i"><use href="#book"/></svg>사용법</button><button id="shareBtn"><svg class="i"><use href="#share"/></svg>링크 복사</button></div>
+</div></header>
+<main class="wrap">
+<section id="calc">
+<div class="title"><div><h1>할인 마진 계산기</h1><p>할인 후 한 주문에 얼마가 남는지 확인하세요.</p></div>
+<div class="tools"><button id="restore"><svg class="i"><use href="#reset"/></svg>예시 복원</button>
+<button class="line" data-dialog="saved"><svg class="i"><use href="#bookmark"/></svg>보관함 <span id="count">0</span></button></div></div>
+<div class="work">
+<section class="paper inputs">
+<h2><svg class="i"><use href="#carton"/></svg>판매 조건<span id="sampleFlag">예시 입력값</span></h2>
+<div class="pair" id="productFields"></div>
+<div class="promo">
+<div class="pair" id="dealFields"></div>
+<input type="range" id="slider" min="0" max="100" step="0.01" value="20" aria-label="할인율 조정">
+<div class="presets"><button data-cut="0">정상가</button><button data-cut="10">10%</button><button data-cut="20">20%</button><button data-cut="30">30%</button><button data-cut="half">1+1</button></div>
+</div>
+<div class="pair" id="costFields"></div>
+<div id="goalField"></div>
+<p id="problem" role="alert" hidden></p>
+<div class="actions"><button class="line" data-page="compare">행사 비교</button><button class="primary" id="save"><svg class="i"><use href="#bookmark"/></svg>조건 저장</button></div>
+</section>
+<div id="output">
+<section class="ticket">
+<div class="mainResult">
+<div aria-live="polite"><div class="ticketLabel">주문당 공헌이익 <span id="status"></span></div>
+<div id="amount"></div></div>
+<div class="stamp"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="49" fill="none" stroke="#ffffff32" stroke-width="8"/><circle id="arc" cx="56" cy="56" r="49" fill="none" pathLength="100" stroke-width="8" transform="rotate(-90 56 56)"/></svg><div><small>마진율</small><strong id="rate"></strong></div></div>
+</div>
+<div class="perforation"></div>
+<div class="ticketNumbers"><div>할인 후 매출<strong id="sales"></strong></div><div>총비용<strong id="total"></strong></div><div>정상가 대비 이익<strong id="delta"></strong></div></div>
+</section>
+<section class="paper guard">
+<h2><svg class="i"><use href="#targetIcon"/></svg>목표 마진 <span id="goal"></span> 지키기</h2>
+<div id="limits"></div><button class="hint" id="lift" data-page="compare"></button>
+</section>
+<section class="paper detail"><h2><svg class="i"><use href="#list"/></svg>비용 명세<button class="text" id="copy">결과 복사</button></h2>
+<div id="costBar"></div><div id="costList"></div></section>
+</div>
+</div>
+<div class="quick" hidden><span>주문당 공헌이익</span><strong></strong><button id="goResult">상세 보기</button></div>
+</section>
+<section id="compare" hidden>
+<div class="title"><div><h1>행사 비교</h1><p>같은 원가와 주문당 비용으로 행사별 이익을 비교하세요.</p></div><button class="line" data-page="calc">판매 조건 수정</button></div>
+<div class="paper compare">
+<h2>주문당 공헌이익</h2><p id="summary"></p><div id="bars"></div>
+<div class="scroll"><table><thead><tr><th>행사</th><th>수량</th><th>매출</th><th>공헌이익</th><th>마진율</th><th>필요 주문 수</th><th>계산기</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">필요 주문 수는 현재 수량의 정상가 주문 100건과 같은 공헌이익을 내는 최소 주문 수입니다. 1+1은 상품 2개를 1개 가격에 판매하며 배송비와 광고비는 한 번만 반영합니다. 기준 이익이 0원 이하거나 행사 이익이 0원 이하면 비교할 수 없습니다.</p>
+</div></section>
+
+<section class="learn"><h2>행사 준비 가이드</h2><div><a href="discount.html">최대 할인율 계산법<span>목표 마진 15%를 지키려면 얼마까지 깎을 수 있을까요?</span></a><a href="one-plus-one.html">1+1 마진 계산법<span>두 개를 한 상자에 보내면 반값 할인과 무엇이 다를까요?</span></a><a href="roas.html">손익분기 ROAS 계산법<span>광고로 주문 하나를 얻는 데 얼마까지 쓸 수 있을까요?</span></a></div></section>
+<footer><a href="https://github.com/BeautyRiver/margintag-lite#versions" rel="noreferrer">버전 안내 · 일괄 검사 소식</a><button data-dialog="how">계산 기준과 데이터 처리</button></footer>
+</main>
+<dialog id="how"><section><h2>마진태그 사용법<button data-close aria-label="닫기"><svg class="i"><use href="#cross"/></svg></button></h2>
+<h3>주문 한 건을 기준으로 입력하세요</h3>
+<p>정상가와 원가는 상품 1개 기준입니다. 나머지 비용은 주문 전체 기준입니다. 고객이 낸 배송비는 실제 배송비에서 빼고, 배송비 수수료는 기타 비용에 더하세요. 배송비에서 추가 수익이 발생하는 주문은 지원하지 않습니다.</p>
+<p>수수료는 할인 후 상품 매출에 곱하는 실효 요율입니다. 입점처의 정산 내역을 확인하세요. 1+1은 수량 2, 할인율 50%를 적용하고 일반 할인 버튼은 현재 수량을 유지합니다.</p>
+<h3>계산 기준</h3>
+<ul><li>매출 = 개당 정상가 × 수량 × (1 − 할인율). 주문 합계에서 원 단위로 반올림합니다.</li>
+<li>공헌이익 = 매출 − 원가 합계 − 수수료 − 배송비 − 광고비 − 기타 비용. 고정비와 세금은 따로 계산하지 않아 순이익이나 실제 정산액과 다를 수 있습니다.</li>
+<li>마진율은 매출 대비 공헌이익입니다. 판정에는 반올림 전 수수료를 사용하고 표시 금액은 원 단위로 반올림합니다. 1원 미만의 차이로 판정이 달라질 수 있습니다.</li>
+<li>최저 주문금액은 목표 마진을 만족하는 최소 매출입니다. 최대 할인율은 0.01% 단위로, 광고비 한도는 1원 단위로 구합니다.</li>
+<li>손익분기 ROAS는 매출을 광고비 차감 전 공헌이익으로 나눈 비율을 퍼센트로 올림한 값입니다. 광고 전부터 이익이 없으면 산출할 수 없습니다.</li></ul>
+<h3>데이터 처리</h3><p>계산은 이 기기에서만 이루어집니다. 입력한 상품명과 금액은 전송하지 않습니다. 온라인판은 GitHub Pages에서 제공되며 해당 서비스의 접속 정보 처리 정책이 적용됩니다. 보관함은 현재 브라우저에만 저장되며 사이트 데이터 삭제 시 사라질 수 있습니다.</p>
+</section></dialog>
+<dialog id="saved"><section><h2>보관함<button data-close aria-label="닫기"><svg class="i"><use href="#cross"/></svg></button></h2><div id="items"></div></section></dialog>
+<dialog id="naming"><section><h2>조건 저장<button data-close aria-label="닫기"><svg class="i"><use href="#cross"/></svg></button></h2>
+<form id="saveForm"><label for="name">상품 또는 행사 이름</label><input id="name" maxlength="50" required placeholder="예: 드립백 20% 주말 특가"><p class="note">이 브라우저의 보관함에 최대 50개까지 저장됩니다.</p><button class="primary">보관함에 저장</button></form></section></dialog>
+<dialog id="fallback"><section><h2>복사할 내용<button data-close aria-label="닫기"><svg class="i"><use href="#cross"/></svg></button></h2><textarea readonly></textarea></section></dialog>
+<div id="toast" role="status" hidden></div>
+<script>// 금액은 원, 비율은 %로 입력. 판정할 때는 1/10000원 단위의 정수로 계산한다.
+globalThis.Margin = (() => {
+  const basis = 10000
+  const bp = x => Math.round(x * 100)
+  const initial = {price:25000,cost:9000,qty:1,discount:20,fee:10,shipping:3000,ad:2000,other:500,target:15}
+  const fields = {
+    price:['개당 정상가',1,100000000],cost:['개당 원가',0,100000000],qty:['주문당 수량',1,99],
+    discount:['할인율',0,100,true],fee:['판매 수수료율',0,99.99,true],
+    shipping:['실부담 배송비',0,100000000],ad:['주문당 광고비',0,100000000],
+    other:['포장·기타 비용',0,100000000],target:['목표 마진율',0,99.99,true]
+  }
+  function valid(key,value) {
+    const [,low,high,decimal] = fields[key]
+    return Number.isFinite(value) && value>=low && value<=high && (decimal ? bp(value)/100===value : Number.isInteger(value))
+  }
+  function calc(v) {
+    for(const k of Object.keys(fields)) if(!valid(k,v[k])) throw new Error(fields[k][0]+' 입력값을 확인해 주세요.')
+    const {price,cost,qty,discount,fee,shipping,ad,other,target} = v
+    const normal=price*qty, stock=cost*qty, feeRate=bp(fee), goal=bp(target)
+    const fixed=stock+shipping+other+ad, room=basis-feeRate-goal
+    const salesAt = cut => Math.round(normal*(basis-cut)/basis)
+    const sales=salesAt(bp(discount)), commission=sales*feeRate/basis
+    const earned = sales*(basis-feeRate)-fixed*basis
+    const profit=earned/basis, rate=sales ? earned/(sales*100) : null
+    const beforeAds=earned+ad*basis
+    const status=earned<0?'적자':sales===0?'매출 없음':earned>=sales*goal?'목표 달성':'목표 미달'
+    // 목표 마진율은 결제액이 양수일 때만 정의한다.
+    const minSales = room>0 ? Math.max(1,Math.ceil(fixed*basis/room)) : room===0 && !fixed ? 1 : null
+    let limit=null
+    if(minSales!==null && minSales<=normal) {
+      let low=0,high=basis
+      while(low+1<high) {
+        const cut=Math.floor((low+high)/2)
+        if(salesAt(cut)>=minSales) low=cut
+        else high=cut
+      }
+      limit=low/100
+    }
+    const maxAd = sales ? Math.floor((beforeAds-sales*goal)/basis) : -1
+    const base=normal*(basis-feeRate)-fixed*basis
+    return {sales,stock,commission,total:fixed+commission,profit,rate,status,minSales,limit,
+      maxAd:maxAd>=0?maxAd:null,roas:beforeAds>0?Math.ceil(sales*basis*100/beforeAds):null,
+      baseProfit:base/basis, orders:base>0&&earned>0?Math.ceil(base*100/earned):null}
+  }
+  return {initial,fields,valid,calc}
+})()
+
+;
+;(() => {
+  'use strict'
+  const {fields,initial,valid,calc}=Margin
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+  const params=new URLSearchParams(location.search)
+  const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2})
+  const won=n=>n==null?'—':fmt(Math.round(n)||0)+'원'
+  const pct=n=>n==null?'—':fmt(n)+'%'
+  let timer,current={...initial},activeName=''
+  function toast(message){
+    $('#toast').textContent=message
+    $('#toast').hidden=false
+    clearTimeout(timer)
+    timer=setTimeout(()=>$('#toast').hidden=true,3200)
+  }
+  const key='margin-tag.saved.v1'
+  function saved(){
+    try{
+      const data=JSON.parse(localStorage.getItem(key)||'[]')
+      return data.filter(v=>typeof v.name==='string' && Object.keys(fields).every(k=>valid(k,v[k]))).slice(0,50)
+    }catch{return []}
+  }
+  function persist(items) {
+    try{localStorage.setItem(key,JSON.stringify(items));$('#count').textContent=items.length;return true}
+    catch{return false}
+  }
+  function list(){
+    const items=saved(),box=$('#items')
+    box.replaceChildren()
+    if(!items.length)box.textContent='계산기에서 조건을 저장하면 이곳에서 다시 열 수 있어요.'
+    for(const [i,v] of items.entries()){
+      const row=document.createElement('div'),open=document.createElement('button')
+      const rm=document.createElement('button'),line=document.createElement('small')
+      row.className='saveRow'
+      open.textContent=v.name
+      line.textContent=pct(v.discount)+' 할인 · '+v.qty+'개 · 이익 '+won(calc(v).profit)
+      open.append(line)
+      open.onclick=()=>{$('#saved').close();window.loadItem(v)}
+      rm.textContent='삭제'
+      rm.onclick=()=>{
+        if(rm.textContent==='삭제'){rm.textContent='삭제 확인';return}
+        if(persist(items.filter((_,j)=>i!==j)))list()
+        else rm.textContent='저장소 오류'
+      }
+      row.append(open,rm);box.append(row)
+    }
+  }
+  function fill(v){
+    for(const k of Object.keys(fields))$('#'+k).value=fmt(v[k])
+    activeName=v.name||''
+    render()
+  }
+  const groups={productFields:['price','cost'],dealFields:['qty','discount'],costFields:['fee','shipping','ad','other'],goalField:['target']}
+  for(const [id,keys] of Object.entries(groups)){
+    for(const k of keys){
+      const [label,low,high,decimal]=fields[k]
+      const unit=decimal?'%':k==='qty'?'개':'원'
+      const el=document.createElement('label')
+      el.htmlFor=k
+      el.innerHTML=label+'<span class="cell"><input type="text" autocomplete="off" maxlength="16" inputmode="'+(decimal?'decimal':'numeric')+'" id="'+k+'" aria-label="'+label+' ('+unit+')">'+unit+'</span>'
+      $('#'+id).append(el)
+      const input=$('#'+k)
+      input.onfocus=()=>{input.value=input.value.replaceAll(',','');input.select()}
+      input.onblur=()=>{const n=read(k);if(valid(k,n))input.value=fmt(n)}
+      input.oninput=()=>{render()}
+    }
+  }
+  function read(k){
+    const s=$('#'+k).value.trim().replace(/(원|개|%)$/,'').trim()
+    if(!/^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{0,2})?$/.test(s))return NaN
+    return Number(s.replaceAll(',',''))
+  }
+  function setCut(cut,qty){
+    $('#discount').value=cut
+    if(qty)$('#qty').value=qty
+    render()
+  }
+  $('#slider').oninput=e=>setCut(e.target.value)
+  for(const b of $$('[data-cut]'))b.onclick=()=>b.dataset.cut==='half'?setCut(50,2):setCut(b.dataset.cut)
+  function render(){
+    const v={}
+    let issue=''
+    for(const k of Object.keys(fields)){
+      v[k]=read(k)
+      const ok=valid(k,v[k])
+      $('#'+k).setAttribute('aria-invalid',String(!ok))
+      const [label,min,max,decimal]=fields[k]
+      if(!ok&&!issue)issue=label+'에 '+fmt(min)+'~'+fmt(max)+' 사이의 '+(decimal?'숫자를 소수 둘째 자리까지':'정수를')+' 입력하세요.'
+    }
+    $('#sampleFlag').hidden=!Object.keys(fields).every(k=>v[k]===initial[k])
+    $('#problem').textContent=issue
+    $('#problem').hidden=!issue
+    $('#output').hidden=$('#save').disabled=!!issue
+    $('#slider').value=valid('discount',v.discount)?v.discount:0
+    $('#slider').style.setProperty('--cut',$('#slider').value+'%')
+    for(const b of $$('[data-cut]'))b.setAttribute('aria-pressed',String(b.dataset.cut==='half'?v.qty===2&&v.discount===50:v.discount===Number(b.dataset.cut)))
+    current=issue?null:v
+    if(!current){$('.quick').hidden=true;return}
+    const r=calc(v)
+    $('.ticket').className='ticket'+(r.profit<0?' loss':r.status==='목표 달성'?'':' under')
+    $('#status').textContent=r.status
+    $('#amount').innerHTML=fmt(Math.round(r.profit)||0)+'<small>원</small>'
+    $('#amount').classList.toggle('long',Math.abs(r.profit)>=10000000)
+    $('#rate').textContent=pct(r.rate)
+    $('#rate').classList.toggle('long',pct(r.rate).length>7)
+    const progress=Math.min(100,Math.abs(r.rate||0))
+    $('#arc').setAttribute('stroke-dasharray',progress+' 100')
+    $('#arc').style.visibility=progress?'visible':'hidden'
+    $('#sales').textContent=won(r.sales)
+    $('#total').textContent=won(r.total)
+    $('#delta').textContent=won(r.profit-r.baseProfit)
+    $('#goal').textContent=pct(v.target)
+    const metrics=[
+      ['최대 할인율',r.limit===null?'정상가도 미달':pct(r.limit),r.limit!==null],
+      ['최저 주문금액',r.minSales===null?'달성 불가':won(r.minSales)],
+      ['주문당 광고비 한도',r.maxAd===null?'광고 없이도 미달':won(r.maxAd)],
+      ['손익분기 ROAS',r.roas===null?'산출 불가':pct(r.roas)]
+    ]
+    $('#limits').innerHTML=metrics.map(([k,t,act])=>'<div class="metric">'+k+'<strong>'+t+(act?'<button id="apply">적용</button>':'')+'</strong></div>').join('')
+    if($('#apply'))$('#apply').onclick=()=>setCut(r.limit)
+    $('#lift').innerHTML=r.baseProfit<=0?'정상가에서도 이익이 남지 않습니다. 비용을 점검하세요.':r.orders===null?'지금은 주문이 늘어도 정상가 이익에 도달할 수 없습니다.':'정상가 100건과 같은 이익을 내려면 <b>'+fmt(r.orders)+'건</b>이 필요해요.'
+    const costs=[['상품 원가',r.stock,'#4d42ea'],['수수료',r.commission,'#9286fe'],['배송비',v.shipping,'#25a69d'],['광고비',v.ad,'#f1af3f'],['포장·기타',v.other,'#b5bdcf']]
+    $('#costBar').innerHTML=costs.map(([,n,c])=>'<i style="width:'+(r.total?n/r.total*100:0)+'%;background:'+c+'"></i>').join('')
+    $('#costList').innerHTML=costs.map(([k,n,c])=>'<div><i style="background:'+c+'"></i>'+k+'<b>'+won(n)+'</b></div>').join('')
+    $('.quick strong').textContent=won(r.profit)
+    quick()
+  }
+  function quick(){
+    $('.quick').hidden=!current||$('#calc').hidden||$('#output').getBoundingClientRect().top<innerHeight-60
+  }
+  window.addEventListener('scroll',quick,{passive:true});window.addEventListener('resize',quick)
+  $('#goResult').onclick=()=>$('#output').scrollIntoView()
+  function compare(){
+    const v=current
+    $('#summary').textContent='개당 정상가 '+won(v.price)+' · 원가 '+won(v.cost)+' · 수수료 '+pct(v.fee)
+    const scenarios=[['정상가',0,v.qty],['현재 조건',v.discount,v.qty],['10% 할인',10,v.qty],['20% 할인',20,v.qty],['30% 할인',30,v.qty],['1+1',50,2]]
+    const data=scenarios.map(([label,discount,qty])=>({label,discount,qty,...calc({...v,qty,discount})}))
+    const scale=Math.max(1,...data.map(r=>Math.abs(r.profit)))
+    $('#bars').innerHTML=data.map(r=>'<div class="bar '+(r.profit<0?'neg':'')+'"><span>'+r.label+'</span><div><i style="width:'+Math.abs(r.profit)/scale*100+'%"></i></div><b>'+won(r.profit)+'</b></div>').join('')
+    $('#rows').innerHTML=data.map((r,i)=>{
+      const need=data[0].profit>0&&r.profit>0?Math.ceil(Math.round(data[0].profit*10000)*100/Math.round(r.profit*10000))+'건':'—'
+      return '<tr><td>'+r.label+'</td><td>'+r.qty+'개</td><td>'+won(r.sales)+'</td><td class="'+(r.profit<0?'neg':'positive')+'">'+won(r.profit)+'</td><td>'+pct(r.rate)+'</td><td>'+need+'</td><td><button class="text" data-index="'+i+'">적용</button></td></tr>'
+    }).join('')
+    for(const b of $$('[data-index]'))b.onclick=()=>{
+      const r=data[Number(b.dataset.index)]
+      setCut(r.discount,r.qty)
+      page('calc')
+    }
+  }
+  function page(id){
+    if(id==='compare'){
+      if(!current){toast('판매 조건의 입력값을 먼저 확인하세요.');return}
+      compare()
+    }
+    for(const name of ['calc','compare'])$('#'+name).hidden=name!==id
+    for(const b of $$('nav button')) {
+      if(b.dataset.page===id)b.setAttribute('aria-current','page')
+      else b.removeAttribute('aria-current')
+    }
+
+    if(location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+location.search+(id==='calc'?'':'#'+id))
+    window.scrollTo(0,0)
+    quick()
+  }
+  window.loadItem=v=>{fill(v);page('calc')}
+  $('#count').textContent=saved().length
+  $('#restore').onclick=()=>fill(initial)
+  for(const b of $$('[data-page]'))b.onclick=()=>page(b.dataset.page)
+  for(const b of $$('[data-dialog]'))b.onclick=()=>{if(b.dataset.dialog==='saved')list();$('#'+b.dataset.dialog).showModal()}
+  for(const b of $$('[data-close]'))b.onclick=()=>b.closest('dialog').close()
+  $('#save').onclick=()=>{$('#name').value=activeName;$('#naming').showModal();$('#name').focus()}
+  $('#saveForm').onsubmit=e=>{
+    e.preventDefault()
+    const items=saved(),name=$('#name').value.trim()
+    if(!name){$('#name').value='';$('#name').reportValidity();return}
+    $('#naming').close()
+    if(items.length>=50){toast('보관함이 가득 찼어요. 기존 항목을 삭제해 주세요.');return}
+    items.unshift({...current,name})
+    toast(persist(items)?'이 브라우저에 저장했습니다.':'브라우저의 저장 권한을 확인해 주세요.')
+  }
+  async function copy(t){
+    try{await navigator.clipboard.writeText(t);toast('복사했습니다.')}
+    catch{$('#fallback textarea').value=t;$('#fallback').showModal();$('#fallback textarea').select()}
+  }
+  $('#copy').onclick=()=>{
+    const v=current,r=calc(v)
+    copy(['마진태그 · '+v.qty+'개 '+pct(v.discount)+' 할인','매출 '+won(r.sales)+' / 총비용 '+won(r.total),'주문당 공헌이익 '+won(r.profit)+' / 마진율 '+pct(r.rate),'목표 '+pct(v.target)+' 기준 최대 할인율 '+pct(r.limit),'세금·고정비 제외'].join('\n'))
+  }
+  $('#shareBtn').onclick=()=>copy("https://beautyriver.github.io/margintag-lite/")
+  fill(params.get('example')==='pair'?{...initial,discount:50,qty:2}:initial)
+  page(location.hash==='#compare'?'compare':'calc')
+})()
+</script>
+</body></html>
